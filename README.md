@@ -26,13 +26,15 @@ void main() async {
   // Register the web engine once at app boot.
   dRocketWeb();
   // Open an IndexedDB-backed database.
-  final db = await Db.open(
-    connectionString: 'my-app-db',
-    entities: const [User, Order],
-  );
-  await db.users.insert(User(name: 'alice'));
+  final db = await WebDb.open(name: 'my-app-db');
+  // ...
 }
 ```
+
+> **Note:** `WebDb` is the web engine's concrete Db
+> implementation, exposed by `d_rocket_engine_web`. It is
+> API-compatible with `Db` for the engine-agnostic subset
+> (`WebDb.open`, `WebDb.set<T>()`, etc.).
 
 ## Engines
 
