@@ -1,0 +1,45 @@
+name: d_rocket_engine_web
+description: >-
+  Web engine for d_rocket 2.0: IndexedDB-backed DbContext
+  via package:idb_shim. Pure Dart, no WASM, no native
+  binding.
+version: 2.0.0
+
+repository: https://github.com/torogoz-tech/d_rocket_engine_web
+homepage: https://github.com/torogoz-tech/d_rocket_engine_web
+issue_tracker: https://github.com/torogoz-tech/d_rocket_engine_web/issues
+documentation: https://github.com/torogoz-tech/d_rocket#readme
+
+topics:
+  - indexeddb
+  - browser
+  - orm
+  - web
+  - database
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  d_rocket: ^2.0.0
+  d_rocket_engine_sqlite: ^2.0.0
+  idb_shim: ^2.6.1
+  meta: ^1.17.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  test: ^1.30.0
+  lints: ^6.0.0
+  mocktail: ^1.0.4
+  fake_async: ^1.3.1
+
+# `test` is the dart_test package, used
+# for VM-side tests of the WebQueryProvider
+# against the in-memory shim (no browser
+# needed). `flutter_test` is used for
+# browser smoke tests (`flutter test
+# --platform chrome`).
