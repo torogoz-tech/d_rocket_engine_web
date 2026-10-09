@@ -16,8 +16,8 @@ supports IndexedDB (every browser since IE 10 / iOS 8 / Chrome 24).
 
 ```yaml
 dependencies:
-  d_rocket: ^2.0.0
-  d_rocket_engine_web: ^2.0.0
+  d_rocket: ^2.1.0
+  d_rocket_engine_web: ^2.1.0
 ```
 
 ## Quick start
