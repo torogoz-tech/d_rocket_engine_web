@@ -5,6 +5,15 @@ All notable changes to `d_rocket_engine_web` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.0] — Unreleased
+
+### Compatibility
+
+* Aligned the package with the d_rocket 2.1.0 lockstep release.
+* Preserved IndexedDB migrations, async query execution and browser support.
+* Kept browser-only pushdown checks skip-gated when the real Chrome runtime
+  is not available; the in-memory shim remains the deterministic test path.
+
 ## [2.0.0] — 2026-06-22
 
 Initial release. The web engine for d_rocket 2.0.
