@@ -4,7 +4,7 @@
   <img src="assets/banner.png" alt="d_rocket_engine_web banner" width="100%">
 </p>
 
-Web engine for the [d_rocket 2.0](https://pub.dev/packages/d_rocket)
+Web engine for the [d_rocket 2.7](https://pub.dev/packages/d_rocket)
 framework. Provides a `DbContext` backed by the browser's
 **IndexedDB** via the pure-Dart
 [`idb_shim`](https://pub.dev/packages/idb_shim) wrapper.
@@ -16,8 +16,8 @@ supports IndexedDB (every browser since IE 10 / iOS 8 / Chrome 24).
 
 ```yaml
 dependencies:
-  d_rocket: ^2.1.0
-  d_rocket_engine_web: ^2.1.0
+  d_rocket: ^2.7.0
+  d_rocket_engine_web: ^2.7.0
 ```
 
 ## Quick start

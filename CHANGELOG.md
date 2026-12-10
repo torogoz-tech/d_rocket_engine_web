@@ -5,6 +5,18 @@ All notable changes to `d_rocket_engine_web` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+Future changes will be listed here.
+
+## [2.7.0] — 2026-12-09
+
+### Compatibility
+
+* Aligned the IndexedDB engine package with d_rocket 2.7.0.
+* Kept browser-only execution and the existing deterministic shim tests
+  explicit in the compatibility matrix.
+
 ## [2.1.0] — Unreleased
 
 ### Compatibility
