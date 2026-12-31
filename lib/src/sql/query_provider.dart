@@ -157,6 +157,13 @@ class WebQueryProvider implements AsyncQueryProvider {
     }
   }
 
+  @override
+  Future<int?> executeAndReturnAffectedAsync(String sql,
+      [List<Object?>? binds]) async {
+    await executeAsync(sql, binds);
+    return null;
+  }
+
   Future<void> _executeStatement(WebDialectStatement stmt) async {
     switch (stmt.kind) {
       case WebDialectKind.put:

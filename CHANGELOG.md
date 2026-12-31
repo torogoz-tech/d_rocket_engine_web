@@ -5,6 +5,13 @@ All notable changes to `d_rocket_engine_web` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.1]
+
+### Fixed
+
+* Implemented the affected-row mutation contract explicitly for IndexedDB and
+  its deferred test provider, preserving the engine-agnostic ORM contract.
+
 ## [3.0.0]
 
 * Added `IndexedDbSyncStateStore` for durable browser sync identity and

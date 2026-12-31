@@ -3,7 +3,7 @@ description: >-
   Web engine for d_rocket 3.0: IndexedDB-backed DbContext
   via package:idb_shim. Pure Dart, no WASM, no native
   binding.
-version: 3.0.0
+version: 3.0.1
 
 repository: https://github.com/torogoz-tech/d_rocket_engine_web
 homepage: https://github.com/torogoz-tech/d_rocket_engine_web

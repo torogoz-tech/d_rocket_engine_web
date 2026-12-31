@@ -130,6 +130,13 @@ class DeferredWebQueryProvider implements AsyncQueryProvider {
   }
 
   @override
+  Future<int?> executeAndReturnAffectedAsync(String sql,
+      [List<Object?>? binds]) async {
+    await executeAsync(sql, binds);
+    return null;
+  }
+
+  @override
   Future<List<Object?>> selectAsync(
     String sql, [
     List<Object?>? binds,
