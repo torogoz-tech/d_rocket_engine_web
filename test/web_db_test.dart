@@ -15,6 +15,7 @@ import 'package:test/test.dart';
 void main() {
   group('WebQueryProvider (in-memory shim):', () {
     late WebQueryProvider provider;
+    var databaseNumber = 0;
 
     setUpAll(() {
       // Swap in the sembast-backed in-memory
@@ -26,8 +27,9 @@ void main() {
     });
 
     setUp(() async {
-      final WebEngineConfig config = const WebEngineConfig(
-        databaseName: 'test_db',
+      databaseNumber += 1;
+      final WebEngineConfig config = WebEngineConfig(
+        databaseName: 'test_db_$databaseNumber',
         version: 1,
         objectStores: <WebObjectStoreSchema>[
           WebObjectStoreSchema(

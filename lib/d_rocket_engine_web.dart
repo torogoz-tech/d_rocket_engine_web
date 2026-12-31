@@ -1,5 +1,5 @@
 /// 🚀 d_rocket_engine_web — web engine for
-/// d_rocket 2.0.
+/// d_rocket 3.0.
 ///
 /// The runtime that powers the
 /// `WebDb` / `DbContext` / `DbSet` / LINQ
@@ -43,8 +43,8 @@
 /// ```yaml
 /// # pubspec.yaml
 /// dependencies:
-///   d_rocket: ^2.0.0
-///   d_rocket_engine_web: ^2.0.0
+///   d_rocket: ^3.0.0
+///   d_rocket_engine_web: ^3.0.0
 /// ```
 ///
 /// ```dart
@@ -80,6 +80,7 @@ export 'src/indexeddb/indexeddb_dialect.dart';
 export 'src/linq/web_sql_adapter.dart';
 export 'src/migrations/web_migration.dart';
 export 'src/sql/query_provider.dart';
+export 'src/sync/indexeddb_sync_state_store.dart';
 export 'src/testing/deferred_provider.dart';
 export 'src/testing/migration_tracker.dart';
 export 'src/web_db.dart';

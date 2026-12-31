@@ -5,9 +5,22 @@ All notable changes to `d_rocket_engine_web` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [3.0.0]
 
-Future changes will be listed here.
+* Added `IndexedDbSyncStateStore` for durable browser sync identity and
+  watermark state, with transaction completion guarantees and logout cleanup
+  registration.
+
+* Removed the unnecessary direct Flutter SDK dependency from the IndexedDB
+  runtime. Flutter remains a development dependency for the browser smoke
+  test only.
+
+### Compatibility
+
+* Verified the IndexedDB engine against the in-memory shim and a real Chrome
+  browser, including CRUD, migrations, index lookups and browser query paths.
+* Disabled unstable IndexedDB cursor push-down in favor of the existing
+  deterministic in-memory fallback when a query requires ordering or limits.
 
 ## [2.7.0] — 2026-12-09
 
@@ -17,7 +30,7 @@ Future changes will be listed here.
 * Kept browser-only execution and the existing deterministic shim tests
   explicit in the compatibility matrix.
 
-## [2.1.0] — Unreleased
+## [2.1.0]
 
 ### Compatibility
 

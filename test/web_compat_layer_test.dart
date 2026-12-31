@@ -50,8 +50,7 @@ void main() {
       // Read the inner state (no
       // transaction is open now, so
       // reads bypass the buffer).
-      final List<Object?> rows =
-          await p.selectAsync('SELECT * FROM "user"');
+      final List<Object?> rows = await p.selectAsync('SELECT * FROM "user"');
       expect(rows, isEmpty);
       await p.disposeAsync();
     });
@@ -74,8 +73,7 @@ void main() {
       await p.executeAsync('PUT user {id: 1, name: "Ada"}');
       await p.executeAsync('PUT user {id: 2, name: "Grace"}');
       await p.commitAsync();
-      final List<Object?> rows =
-          await p.selectAsync('SELECT * FROM "user"');
+      final List<Object?> rows = await p.selectAsync('SELECT * FROM "user"');
       expect(rows.length, 2);
       await p.disposeAsync();
     });
@@ -109,8 +107,7 @@ void main() {
         // Only Ada + Hedy should be
         // present; Grace was rolled
         // back.
-        final List<Object?> rows =
-            await p.selectAsync('SELECT * FROM "user"');
+        final List<Object?> rows = await p.selectAsync('SELECT * FROM "user"');
         expect(rows.length, 2);
         final Set<String> names = rows
             .map((Object? r) => (r as Map<String, Object?>)['name'] as String)

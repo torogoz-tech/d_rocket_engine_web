@@ -159,6 +159,12 @@ class WebSqlAdapter {
     final WebQueryPlan? plan = WebQueryPlanner.plan(q, schema);
     if (plan == null) return null;
 
+    // IndexedDB cursor transactions can become inactive between the cursor
+    // request and the subsequent row reads in real browsers. The same query
+    // is safely evaluated by the in-memory fallback below, so do not attempt
+    // this unstable push-down path.
+    if (plan.isIndexCursor) return null;
+
     // We need a transaction to run the
     // push-down (IDB indexes are
     // accessed through a transaction).
@@ -223,9 +229,9 @@ class WebSqlAdapter {
       final String direction = plan.descending ? 'prev' : 'next';
       final List<Object?> primaryKeys = <Object?>[];
       try {
-        await for (final idb.Cursor cursor
-            in idx.openKeyCursor(range: range, direction: direction)
-                .timeout(const Duration(seconds: 2))) {
+        await for (final idb.Cursor cursor in idx
+            .openKeyCursor(range: range, direction: direction)
+            .timeout(const Duration(seconds: 2))) {
           final Object? key = cursor.primaryKey;
           if (key == null) continue;
           primaryKeys.add(key);
@@ -377,8 +383,12 @@ class ParsedQuery {
   /// `SELECT [DISTINCT] * FROM "<table>"`
   /// with no filters / ordering / limits.
   bool get isSimpleSelect =>
-      isStar && !isCountStar && where == null && orderBy.isEmpty
-          && limit == null && offset == null;
+      isStar &&
+      !isCountStar &&
+      where == null &&
+      orderBy.isEmpty &&
+      limit == null &&
+      offset == null;
 
   static ParsedQuery parse(String sql) {
     final String s = sql.trim();
@@ -420,9 +430,8 @@ class ParsedQuery {
     final String tail = sm.group(4) ?? '';
 
     final bool isStar = projectionStr == '*';
-    final List<Projection> projections = isStar
-        ? const <Projection>[]
-        : _parseProjections(projectionStr);
+    final List<Projection> projections =
+        isStar ? const <Projection>[] : _parseProjections(projectionStr);
 
     final WebSqlWhere? where = _parseWhere(tail);
     final List<OrderByClause> orderBy = _parseOrderBy(tail);
@@ -515,9 +524,7 @@ class ParsedQuery {
           : (trimmed.toUpperCase().endsWith(' ASC')
               ? trimmed.substring(0, trimmed.length - 4).trim()
               : trimmed);
-      final String column = col.contains('.')
-          ? col.split('.').last
-          : col;
+      final String column = col.contains('.') ? col.split('.').last : col;
       out.add(OrderByClause(column: column, descending: descending));
     }
     return out;
@@ -598,7 +605,8 @@ class WebSqlWhere {
     cursor = first.bindCursor;
     while (i < src.length) {
       i = _skipWs(src, i);
-      if (i + 2 <= src.length && src.substring(i, i + 2).toUpperCase() == 'OR') {
+      if (i + 2 <= src.length &&
+          src.substring(i, i + 2).toUpperCase() == 'OR') {
         i += 2;
         i = _skipWs(src, i);
         final _ParseResult next = _parseAnd(src, i, cursor);
@@ -681,7 +689,8 @@ class WebSqlWhere {
     if (atom.isEmpty) {
       throw FormatException('empty WHERE atom: $src');
     }
-    final WebSqlPredicate pred = WebSqlPredicate.parse(atom, bindCursor: bindCursor);
+    final WebSqlPredicate pred =
+        WebSqlPredicate.parse(atom, bindCursor: bindCursor);
     final int consumed = pred.bindCount;
     return _ParseResult(_AtomExpr(atom, pred), end, bindCursor + consumed);
   }

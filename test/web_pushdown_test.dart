@@ -66,8 +66,7 @@ void main() {
   group('OR in WHERE (L2):', () {
     late WebQueryProvider provider;
     setUp(() async {
-      final String dbName =
-          'or_where_${DateTime.now().microsecondsSinceEpoch}';
+      final String dbName = 'or_where_${DateTime.now().microsecondsSinceEpoch}';
       provider = await WebQueryProvider.open(
         WebEngineConfig(
           databaseName: dbName,
@@ -177,8 +176,7 @@ void main() {
   group('Push-down (L4):', () {
     late WebQueryProvider provider;
     setUp(() async {
-      final String dbName =
-          'pushdown_${DateTime.now().microsecondsSinceEpoch}';
+      final String dbName = 'pushdown_${DateTime.now().microsecondsSinceEpoch}';
       provider = await WebQueryProvider.open(
         WebEngineConfig(
           databaseName: dbName,
@@ -236,8 +234,9 @@ void main() {
       );
       // 2 rows with age=30.
       expect(rows.length, 2);
-    }, skip: 'sembast in-memory shim does not honor index.getAllKeys; '
-        'browser test verifies the real path');
+    },
+        skip: 'sembast in-memory shim does not honor index.getAllKeys; '
+            'browser test verifies the real path');
 
     test('ORDER BY indexed col pushes to cursor', () async {
       // `by_age` ASC gives sorted
@@ -249,26 +248,24 @@ void main() {
         'SELECT * FROM "user" ORDER BY age ASC',
       );
       expect(
-        rows
-            .map((Object? r) => (r as Map<String, Object?>)['age'])
-            .toList(),
+        rows.map((Object? r) => (r as Map<String, Object?>)['age']).toList(),
         <Object?>[25, 30, 30],
       );
-    }, skip: 'sembast in-memory shim hangs on index.openCursor; '
-        'browser test verifies the real path');
+    },
+        skip: 'sembast in-memory shim hangs on index.openCursor; '
+            'browser test verifies the real path');
 
     test('ORDER BY indexed col DESC', () async {
       final List<Object?> rows = await provider.selectAsync(
         'SELECT * FROM "user" ORDER BY age DESC',
       );
       expect(
-        rows
-            .map((Object? r) => (r as Map<String, Object?>)['age'])
-            .toList(),
+        rows.map((Object? r) => (r as Map<String, Object?>)['age']).toList(),
         <Object?>[30, 30, 25],
       );
-    }, skip: 'sembast in-memory shim hangs on index.openCursor; '
-        'browser test verifies the real path');
+    },
+        skip: 'sembast in-memory shim hangs on index.openCursor; '
+            'browser test verifies the real path');
 
     test('Push-down with LIMIT', () async {
       final List<Object?> rows = await provider.selectAsync(
@@ -276,20 +273,20 @@ void main() {
       );
       expect(rows.length, 2);
       expect(
-        rows
-            .map((Object? r) => (r as Map<String, Object?>)['age'])
-            .toList(),
+        rows.map((Object? r) => (r as Map<String, Object?>)['age']).toList(),
         <Object?>[25, 30],
       );
-    }, skip: 'sembast in-memory shim hangs on index.openCursor; '
-        'browser test verifies the real path');
+    },
+        skip: 'sembast in-memory shim hangs on index.openCursor; '
+            'browser test verifies the real path');
 
     test('Push-down with OFFSET', () async {
       final List<Object?> rows = await provider.selectAsync(
         'SELECT * FROM "user" ORDER BY age ASC LIMIT 2 OFFSET 1',
       );
       expect(rows.length, 2);
-    }, skip: 'sembast in-memory shim hangs on index.openCursor; '
-        'browser test verifies the real path');
+    },
+        skip: 'sembast in-memory shim hangs on index.openCursor; '
+            'browser test verifies the real path');
   });
 }

@@ -147,23 +147,20 @@ void main() {
 
   group('ParsedQuery parser:', () {
     test('COUNT(*) parser', () {
-      final ParsedQuery q =
-          ParsedQuery.parse('SELECT COUNT(*) FROM "user"');
+      final ParsedQuery q = ParsedQuery.parse('SELECT COUNT(*) FROM "user"');
       expect(q.isCountStar, isTrue);
       expect(q.table, 'user');
     });
 
     test('simple SELECT *', () {
-      final ParsedQuery q =
-          ParsedQuery.parse('SELECT * FROM "user"');
+      final ParsedQuery q = ParsedQuery.parse('SELECT * FROM "user"');
       expect(q.isSimpleSelect, isTrue);
       expect(q.table, 'user');
       expect(q.distinct, isFalse);
     });
 
     test('SELECT DISTINCT *', () {
-      final ParsedQuery q =
-          ParsedQuery.parse('SELECT DISTINCT * FROM "user"');
+      final ParsedQuery q = ParsedQuery.parse('SELECT DISTINCT * FROM "user"');
       expect(q.isSimpleSelect, isTrue);
       expect(q.distinct, isTrue);
     });

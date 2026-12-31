@@ -57,8 +57,7 @@ import '../web_engine.dart';
 /// applied to the underlying
 /// [WebQueryProvider] on `commitAsync`.
 class _PendingWrite {
-  _PendingWrite.put(this.store, this.key, this.values)
-      : isDelete = false;
+  _PendingWrite.put(this.store, this.key, this.values) : isDelete = false;
   _PendingWrite.delete(this.store, this.key)
       : isDelete = true,
         values = null;
@@ -89,8 +88,7 @@ class DeferredWebQueryProvider implements AsyncQueryProvider {
   static Future<DeferredWebQueryProvider> open(
     WebEngineConfig config,
   ) async {
-    final WebQueryProvider inner =
-        await WebQueryProvider.open(config);
+    final WebQueryProvider inner = await WebQueryProvider.open(config);
     return DeferredWebQueryProvider._(inner);
   }
 

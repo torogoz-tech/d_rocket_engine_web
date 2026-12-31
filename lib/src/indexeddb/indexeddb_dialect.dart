@@ -124,20 +124,24 @@ class WebDialect {
       case 'COUNT':
         return _parseCount(parts);
       case 'CREATE':
-        if (parts.length >= 3 && parts[1].toUpperCase() == 'OBJECT'
-            && parts[2].toUpperCase() == 'STORE') {
+        if (parts.length >= 3 &&
+            parts[1].toUpperCase() == 'OBJECT' &&
+            parts[2].toUpperCase() == 'STORE') {
           return _parseCreateObjectStore(parts);
         }
-        throw FormatException('expected OBJECT STORE, got: ${parts.skip(1).join(' ')}');
+        throw FormatException(
+            'expected OBJECT STORE, got: ${parts.skip(1).join(' ')}');
       case 'DROP':
-        if (parts.length >= 4 && parts[1].toUpperCase() == 'OBJECT'
-            && parts[2].toUpperCase() == 'STORE') {
+        if (parts.length >= 4 &&
+            parts[1].toUpperCase() == 'OBJECT' &&
+            parts[2].toUpperCase() == 'STORE') {
           return WebDialectStatement(
             kind: WebDialectKind.dropObjectStore,
             storeName: parts[3],
           );
         }
-        throw FormatException('expected OBJECT STORE, got: ${parts.skip(1).join(' ')}');
+        throw FormatException(
+            'expected OBJECT STORE, got: ${parts.skip(1).join(' ')}');
       default:
         throw FormatException('unknown statement: $head');
     }

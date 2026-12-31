@@ -145,8 +145,7 @@ class WebEngine implements DbEngine {
     String? password,
     Object? encryptionConfig,
   }) async {
-    final WebEngineConfig cfg = config ??
-        const WebEngineConfig();
+    final WebEngineConfig cfg = config ?? const WebEngineConfig();
     return WebQueryProvider.open(cfg);
   }
 }

@@ -70,8 +70,7 @@ void main() {
       // so the browser's persistent
       // IndexedDB doesn't carry state
       // between test runs.
-      final String dbName =
-          'smoke_${DateTime.now().microsecondsSinceEpoch}';
+      final String dbName = 'smoke_${DateTime.now().microsecondsSinceEpoch}';
       provider = await WebQueryProvider.open(
         WebEngineConfig(
           databaseName: dbName,
@@ -102,9 +101,8 @@ void main() {
     test('GET reads a row by key', () async {
       await provider.executeAsync('PUT user {id: 1, name: "Ada"}');
       await provider.executeAsync('PUT user {id: 2, name: "Grace"}');
-      final List<Object?> rows =
-          await provider.selectAsync('SELECT * FROM "user" WHERE id = ?',
-              <Object?>[2]);
+      final List<Object?> rows = await provider
+          .selectAsync('SELECT * FROM "user" WHERE id = ?', <Object?>[2]);
       expect(rows.length, 1);
       expect((rows.first as Map<String, Object?>)['name'], 'Grace');
     });
@@ -189,8 +187,7 @@ void main() {
     late WebQueryProvider provider;
 
     setUp(() async {
-      final String dbName =
-          'pushdown_${DateTime.now().microsecondsSinceEpoch}';
+      final String dbName = 'pushdown_${DateTime.now().microsecondsSinceEpoch}';
       provider = await WebQueryProvider.open(
         WebEngineConfig(
           databaseName: dbName,
@@ -255,13 +252,13 @@ void main() {
       // the result to still be correct
       // (via the fallback path). The
       // cursor-pushdown is a 2.1 item.
-      final List<Object?> rows = await provider.selectAsync(
-        'SELECT * FROM "user" ORDER BY age ASC',
-      ).timeout(const Duration(seconds: 5));
+      final List<Object?> rows = await provider
+          .selectAsync(
+            'SELECT * FROM "user" ORDER BY age ASC',
+          )
+          .timeout(const Duration(seconds: 5));
       expect(
-        rows
-            .map((Object? r) => (r as Map<String, Object?>)['age'])
-            .toList(),
+        rows.map((Object? r) => (r as Map<String, Object?>)['age']).toList(),
         <Object?>[25, 30, 30],
       );
     });
@@ -270,28 +267,50 @@ void main() {
       // Same cursor-pushdown hang
       // issue. We expect correct results
       // via the in-memory fallback.
-      final List<Object?> rows = await provider.selectAsync(
-        'SELECT * FROM "user" ORDER BY age DESC',
-      ).timeout(const Duration(seconds: 5));
+      final List<Object?> rows = await provider
+          .selectAsync(
+            'SELECT * FROM "user" ORDER BY age DESC',
+          )
+          .timeout(const Duration(seconds: 5));
       expect(
-        rows
-            .map((Object? r) => (r as Map<String, Object?>)['age'])
-            .toList(),
+        rows.map((Object? r) => (r as Map<String, Object?>)['age']).toList(),
         <Object?>[30, 30, 25],
       );
     });
 
     test('Cursor push-down with LIMIT (falls back to in-memory)', () async {
-      final List<Object?> rows = await provider.selectAsync(
-        'SELECT * FROM "user" ORDER BY age ASC LIMIT 2',
-      ).timeout(const Duration(seconds: 5));
+      final List<Object?> rows = await provider
+          .selectAsync(
+            'SELECT * FROM "user" ORDER BY age ASC LIMIT 2',
+          )
+          .timeout(const Duration(seconds: 5));
       expect(rows.length, 2);
       expect(
-        rows
-            .map((Object? r) => (r as Map<String, Object?>)['age'])
-            .toList(),
+        rows.map((Object? r) => (r as Map<String, Object?>)['age']).toList(),
         <Object?>[25, 30],
       );
+    });
+  });
+
+  group('Browser sync state (real IndexedDB):', () {
+    test('persists and clears sync state in the real browser', () async {
+      final String dbName =
+          'sync_state_${DateTime.now().microsecondsSinceEpoch}';
+      final IndexedDbSyncStateStore store =
+          await IndexedDbSyncStateStore.open(databaseName: dbName);
+
+      await store.setClientIdAsync('browser-client');
+      await store.setWatermarkAsync(12);
+      await store.close();
+
+      final IndexedDbSyncStateStore reopened =
+          await IndexedDbSyncStateStore.open(databaseName: dbName);
+      expect(await reopened.getClientIdAsync(), 'browser-client');
+      expect(await reopened.getWatermarkAsync(), 12);
+      await reopened.clearAsync();
+      expect(await reopened.getClientIdAsync(), isNull);
+      expect(await reopened.getWatermarkAsync(), 0);
+      await reopened.close();
     });
   });
 }

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="d_rocket_engine_web API docs, for the Dart programming language.">
+  <title>d_rocket_engine_web - Dart API docs</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="static-assets/github.css?v1">
+  <link rel="stylesheet" href="static-assets/styles.css?v1">
+  <link rel="icon" href="static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="https://github.com/torogoz-tech/d_rocket_engine_web">d_rocket_engine_web package</a></li>
+  </ol>
+  <div class="self-name">d_rocket_engine_web</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+  <div id="dartdoc-main-content" class="main-content">
+      
+<section class="desc markdown">
+  <h1 id="d_rocket_engine_web">d_rocket_engine_web</h1>
+<p align="center">
+  <img src="assets/banner.png" alt="d_rocket_engine_web banner" width="100%">
+</p>
+<p>Web engine for the <a href="https://pub.dev/packages/d_rocket">d_rocket 3.0</a>
+framework. Provides a <code>DbContext</code> backed by the browser's
+<strong>IndexedDB</strong> via the pure-Dart
+<a href="https://pub.dev/packages/idb_shim"><code>idb_shim</code></a> wrapper.</p>
+<p>No Rust, no WASM, no native binding — works in any browser that
+supports IndexedDB (every browser since IE 10 / iOS 8 / Chrome 24).</p>
+<h2 id="install">Install</h2>
+<pre class="language-yaml"><code class="language-yaml">dependencies:
+  d_rocket: ^3.0.0
+  d_rocket_engine_web: ^3.0.0
+</code></pre>
+<h2 id="quick-start">Quick start</h2>
+<pre class="language-dart"><code class="language-dart">import 'package:d_rocket/d_rocket.dart';
+import 'package:d_rocket_engine_web/d_rocket_engine_web.dart';
+
+void main() async {
+  // Register the web engine once at app boot.
+  dRocketWeb(
+    config: const WebEngineConfig(databaseName: 'my-app-db'),
+  );
+  // Open an IndexedDB-backed database.
+  final db = await WebDb.open();
+  // ...
+}
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> <code>WebDb</code> is the web engine's concrete Db
+implementation, exposed by <code>d_rocket_engine_web</code>. It is
+API-compatible with <code>Db</code> for the engine-agnostic subset
+(<code>WebDb.open</code>, <code>WebDb.set&lt;T&gt;()</code>, etc.).</p>
+</blockquote>
+<h3 id="durable-browser-sync-state">Durable browser sync state</h3>
+<p>Use <code>IndexedDbSyncStateStore</code> when sync must survive browser restarts. It
+persists the client id and watermark transactionally and can clear itself on
+logout:</p>
+<pre class="language-dart"><code class="language-dart">final syncState = await IndexedDbSyncStateStore.open(
+  databaseName: 'my-app',
+);
+syncState.registerIdentityLogout(identity);
+</code></pre>
+<h2 id="engines">Engines</h2>
+<p><code>d_rocket</code> is <strong>engine-agnostic</strong>. The runtime core (<code>d_rocket</code>)
+ships no driver code; you pick one engine per platform:</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Backend</th>
+<th>Platform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>d_rocket_engine_sqlite</code></td>
+<td><code>package:sqlite3</code></td>
+<td>iOS, Android, macOS, Linux, Windows</td>
+</tr>
+<tr>
+<td><code>d_rocket_engine_postgres</code></td>
+<td><code>package:postgres</code></td>
+<td>Server, native</td>
+</tr>
+<tr>
+<td><code>d_rocket_engine_web</code></td>
+<td>IndexedDB (via <code>idb_shim</code>)</td>
+<td>Web (browser, Flutter web)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>The package is a thin wrapper around <code>idb_shim</code>. All
+<code>idb_shim</code> limitations apply (no <code>LIKE</code> / regex on the DB
+side; no full-text search; transactions are per-tab).</li>
+<li>Browser-tab isolation: each tab has its own database
+connection. Cross-tab live queries are NOT supported
+(use <code>BroadcastChannel</code> or a websocket layer for that).</li>
+<li>The <code>LIKE</code> operator is implemented in Dart (not in
+IndexedDB), so <code>where_(o =&gt; o.name.like_('%al%'))</code> is
+slower than a <code>where_(o =&gt; o.name == 'alice')</code>.</li>
+</ul>
+<h2 id="tests">Tests</h2>
+<p>61 tests across 8 files. 5 are conditional skips because
+the in-memory shim doesn't honor <code>openCursor</code> exactly like
+the browser does; the real browser path is verified by
+<code>flutter test --platform chrome</code>.</p>
+<p>Queries that require an IndexedDB cursor for ordering or limits are evaluated
+through d_rocket's in-memory fallback. This is intentional: browser
+transactions may become inactive between cursor operations, while the
+fallback preserves the same query semantics without exposing an intermittent
+<code>InvalidStateError</code>.</p>
+<pre class="language-bash"><code class="language-bash"># VM-side (in-memory shim):
+dart test
+
+# Browser-side:
+flutter test --platform chrome
+</code></pre>
+<h2 id="license">License</h2>
+<p>MIT — see <a href="https://github.com/torogoz-tech/d_rocket_engine_web/blob/main/LICENSE">LICENSE</a>. Copyright (c) 2026 Torogoz Tech.</p>
+<h2 id="author">Author</h2>
+<p><strong>Abner Velasco</strong> — <em>Arquitecto de Soluciones</em></p>
+<p><a href="https://www.linkedin.com/in/abnervelasco/"><img src="https://img.shields.io/badge/LinkedIn-Abner%20Velasco-0A66C2?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white" alt="LinkedIn"></a></p>
+</section>
+
+
+      <section class="summary">
+          <h2>Libraries</h2>
+        <dl>
+          <dt id="d_rocket_engine_web">
+  <span class="name"><a href="d_rocket_engine_web/">d_rocket_engine_web</a></span> 
+
+</dt>
+<dd>🚀 d_rocket_engine_web — web engine for
+d_rocket 3.0.
+</dd>
+
+        </dl>
+      </section>
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="https://github.com/torogoz-tech/d_rocket_engine_web">d_rocket_engine_web package</a></li>
+</ol>
+
+    <h5 class="hidden-xs"><span class="package-name">d_rocket_engine_web</span> <span class="package-kind">package</span></h5>
+    <ol>
+      <li class="section-title">Libraries</li>
+      <li><a href="d_rocket_engine_web/">d_rocket_engine_web</a></li>
+</ol>
+
+  </div>
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div>
+</main>
+<footer>
+  <span class="no-break">
+    d_rocket_engine_web
+      3.0.0
+  </span>
+  
+</footer>
+
+
+<script src="static-assets/highlight.pack.js?v1"></script>
+<script src="static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

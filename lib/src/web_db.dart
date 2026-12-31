@@ -57,7 +57,8 @@ class WebDb extends DbContext {
       EngineRegistry.register(WebEngine(config));
     }
     final WebEngineConfig effectiveConfig = config ?? const WebEngineConfig();
-    final WebQueryProvider provider = await WebQueryProvider.open(effectiveConfig);
+    final WebQueryProvider provider =
+        await WebQueryProvider.open(effectiveConfig);
     return WebDb._(provider);
   }
 

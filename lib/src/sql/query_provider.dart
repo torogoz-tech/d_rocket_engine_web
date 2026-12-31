@@ -116,8 +116,8 @@ class WebQueryProvider implements AsyncQueryProvider {
   /// migrations with the same version).
   static List<WebMigration> _sortMigrations(List<WebMigration> ms) {
     final List<WebMigration> sorted = List<WebMigration>.of(ms);
-    sorted.sort((WebMigration a, WebMigration b) =>
-        a.version.compareTo(b.version));
+    sorted.sort(
+        (WebMigration a, WebMigration b) => a.version.compareTo(b.version));
     return sorted;
   }
 
@@ -234,14 +234,18 @@ class WebQueryProvider implements AsyncQueryProvider {
       case WebDialectKind.get:
         final idb.ObjectStore store = _objectStore(stmt.storeName!);
         final Object? row = await store.getObject(stmt.key!);
-        return row == null ? <Object?>[] : <Object?>[row as Map<String, Object?>];
+        return row == null
+            ? <Object?>[]
+            : <Object?>[row as Map<String, Object?>];
       case WebDialectKind.getAll:
         final idb.ObjectStore store = _objectStore(stmt.storeName!);
         return <Object?>[...await store.getAll()];
       case WebDialectKind.count:
         final idb.ObjectStore store = _objectStore(stmt.storeName!);
         final int? count = await store.count();
-        return <Object?>[<String, Object?>{'count': count}];
+        return <Object?>[
+          <String, Object?>{'count': count}
+        ];
       case WebDialectKind.put:
       case WebDialectKind.delete:
       case WebDialectKind.createObjectStore:
@@ -258,7 +262,6 @@ class WebQueryProvider implements AsyncQueryProvider {
       return tx.objectStore(name);
     }
     final idb.Transaction t = _db.transaction(name, 'readwrite');
-    _tx = t;
     return t.objectStore(name);
   }
 

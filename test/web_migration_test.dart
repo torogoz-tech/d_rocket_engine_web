@@ -58,8 +58,8 @@ void main() {
       // sorting. We assert it sorts by
       // version by reading the list back.
       final List<WebMigration> sorted = List<WebMigration>.of(cfg.migrations)
-        ..sort((WebMigration a, WebMigration b) =>
-            a.version.compareTo(b.version));
+        ..sort(
+            (WebMigration a, WebMigration b) => a.version.compareTo(b.version));
       expect(sorted[0].version, 2);
       expect(sorted[1].version, 3);
       expect(sorted[2].version, 5);

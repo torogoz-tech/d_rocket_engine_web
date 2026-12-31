@@ -1,9 +1,9 @@
 name: d_rocket_engine_web
 description: >-
-  Web engine for d_rocket 2.0: IndexedDB-backed DbContext
+  Web engine for d_rocket 3.0: IndexedDB-backed DbContext
   via package:idb_shim. Pure Dart, no WASM, no native
   binding.
-version: 2.7.0
+version: 3.0.0
 
 repository: https://github.com/torogoz-tech/d_rocket_engine_web
 homepage: https://github.com/torogoz-tech/d_rocket_engine_web
@@ -19,13 +19,10 @@ topics:
 
 environment:
   sdk: ^3.6.0
-  flutter: ">=3.10.0"
 
 dependencies:
-  flutter:
-    sdk: flutter
-  d_rocket: ^2.7.0
-  d_rocket_engine_sqlite: ^2.7.0
+  d_rocket: ^3.0.0
+  d_rocket_engine_sqlite: ^3.0.0
   idb_shim: ^2.6.1
   meta: ^1.17.0
 
